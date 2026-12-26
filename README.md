@@ -172,6 +172,13 @@ In *Network Setup > Basic Setup > Time Settings* (not in Regional):
 `(GMT+01:00) France, Germany, Italy` for Belgium, automatic daylight saving
 time, NTP `0.ciscosb.pool.ntp.org`.
 
+## 7. Good to know: Belgian Do Not Call list
+
+In Belgium, to reduce unsolicited telemarketing calls, you can register your
+phone number on the official **Do Not Call Me** ("Ne m'appelez plus") list:
+<https://www.donotcallme.be/en/>. Registration is free and is done **by phone
+only**, at `02 882 19 75` (the website does not allow signing up online).
+
 ## Tests and contributions
 
 The dial plan above is checked automatically by

@@ -173,6 +173,14 @@ In *Network Setup > Basic Setup > Time Settings* (niet in Regional):
 `(GMT+01:00) France, Germany, Italy` voor België, automatische zomertijd,
 NTP `0.ciscosb.pool.ntp.org`.
 
+## 7. Goed om te weten: Belgische Bel-me-niet-meer-lijst
+
+In België kun je je telefoonnummer laten opnemen in de officiële
+**Do Not Call Me**-lijst ("Ne m'appelez plus" / Bel-me-niet-meer) om minder
+reclame-oproepen te ontvangen: <https://www.donotcallme.be/>. Inschrijven is
+gratis en gebeurt **alleen telefonisch** op het nummer `02 882 19 75` (via de
+website kun je je niet online inschrijven).
+
 ## Tests en bijdragen
 
 Het dial plan hierboven wordt automatisch gecontroleerd door

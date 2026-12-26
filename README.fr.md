@@ -173,6 +173,14 @@ Dans *Network Setup > Basic Setup > Time Settings* (pas dans Regional) :
 `(GMT+01:00) France, Germany, Italy` pour la Belgique, heure d'été en
 automatique, NTP `0.ciscosb.pool.ntp.org`.
 
+## 7. Bon à savoir : liste « Ne m'appelez plus »
+
+En Belgique, pour limiter les appels de démarchage téléphonique, vous pouvez
+inscrire votre numéro sur la liste officielle **Do Not Call Me** (« Ne m'appelez
+plus ») : <https://www.donotcallme.be/fr/>. L'inscription est gratuite et se
+fait **uniquement par téléphone** au `02 882 19 75` (le site web ne permet pas
+de s'inscrire en ligne).
+
 ## Tests et contributions
 
 Le dial plan publié ci-dessus est vérifié automatiquement par
