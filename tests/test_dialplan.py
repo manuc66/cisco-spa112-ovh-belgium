@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Validate the Belgian dial plan published in README.md for the Cisco SPA112.
+"""Validate the Belgian dial plan published in README*.md for the Cisco SPA112.
 
-The script parses the dial plan from the README, compiles each alternative to a
-regular expression using the SPA dial plan syntax subset used here (digits, x,
-[...] classes and '.' repetition) and checks that:
+The script parses the dial plan from every README translation, checks that all
+translations publish the same dial plan, compiles each alternative to a regular
+expression using the SPA dial plan syntax subset used here (digits, x, [...]
+classes and '.' repetition) and checks that:
 
 * the plan is syntactically valid and fits the 128-character SPA limit;
 * no S0 alternative matches a strict prefix of a valid number (which would make
@@ -21,8 +22,8 @@ import pathlib
 import re
 import sys
 
-README = pathlib.Path(__file__).resolve().parent.parent / "README.md"
-DIAL_PLAN_BLOCK = re.compile(r"### Dial Plan\s*\n+```\s*\n(\(.*?\))\s*\n```", re.S)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIAL_PLAN_BLOCK = re.compile(r"```[^\n]*\n(\([^\n]*S0[^\n]*\))\s*\n```")
 
 EMERGENCIES = ["112", "100", "101"]
 
@@ -100,14 +101,24 @@ INTERNATIONAL = [
 
 
 def extract_dial_plan() -> str:
-    text = README.read_text(encoding="utf-8")
-    matches = [m.group(1).strip() for m in DIAL_PLAN_BLOCK.finditer(text)]
-    if not matches:
-        raise AssertionError("Dial plan code block not found in README.md")
-    # The plan appears in section 1 and again in the FAQ: keep them in sync.
-    if len(set(matches)) != 1:
-        raise AssertionError("The dial plan differs between README sections")
-    return matches[0]
+    readmes = sorted(ROOT.glob("README*.md"))
+    if not readmes:
+        raise AssertionError("No README*.md found")
+    plans = {}
+    for readme in readmes:
+        text = readme.read_text(encoding="utf-8")
+        matches = [m.group(1).strip() for m in DIAL_PLAN_BLOCK.finditer(text)]
+        if not matches:
+            raise AssertionError(f"Dial plan code block not found in {readme.name}")
+        # The plan appears in section 1 and again in the FAQ: keep them in sync.
+        if len(set(matches)) != 1:
+            raise AssertionError(f"The dial plan differs between sections of {readme.name}")
+        plans[readme.name] = matches[0]
+    if len(set(plans.values())) != 1:
+        details = "\n".join(f"  {name}: {plan}" for name, plan in plans.items())
+        raise AssertionError(f"The dial plan differs between translations:\n{details}")
+    print("Checked translations: " + ", ".join(plans))
+    return next(iter(plans.values()))
 
 
 def class_to_regex(cls: str) -> str:
